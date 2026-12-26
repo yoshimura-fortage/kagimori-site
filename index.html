@@ -3,46 +3,124 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
+<meta name="description" content="鍵守（KagiMori）は、ID とパスワードを端末の中だけに暗号化して保存する Android 用のパスワード管理アプリです。">
+<meta name="theme-color" content="#1f3a6b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 108 108'%3E%3Crect width='108' height='108' rx='26' fill='%231f3a6b'/%3E%3Cpath fill='%23E3BC62' fill-rule='evenodd' d='M54,29 L75,35.5 L75,53 C75,67.5 66,76.5 54,82 C42,76.5 33,67.5 33,53 L33,35.5 Z M51.2,55.31 A6,6 0 1,1 56.8,55.31 L58.5,66 L49.5,66 Z'/%3E%3C/svg%3E">
 <title>鍵守（KagiMori） | 鍵守（KagiMori）</title>
 <style>
-:root{color-scheme:light dark;--fg:#1b1c1f;--bg:#fbfaf7;--muted:#5b5e66;--accent:#1f3a5f;--line:#e3e1db}
-@media (prefers-color-scheme:dark){:root{--fg:#e6e4df;--bg:#15171a;--muted:#a3a6ad;--accent:#9db8dc;--line:#2c2f34}}
+:root{color-scheme:light dark;
+--fg:#1b1d22;--muted:#5d6270;--bg:#f7f5f0;--card:#ffffff;--line:#e4e0d6;
+--indigo:#1f3a6b;--indigo-2:#14213f;--accent:#24467e;--gold:#c99a3b;--gold-2:#f6dc8c;--chip:#eef1f7;
+--shadow:0 1px 2px rgba(20,33,63,.06),0 8px 24px rgba(20,33,63,.06)}
+@media (prefers-color-scheme:dark){:root{
+--fg:#e8e6e1;--muted:#a6abb6;--bg:#0f1420;--card:#171d2b;--line:#273044;
+--accent:#a9c2ea;--chip:#1e2638;--shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25)}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;line-height:1.8}
-main{max-width:720px;margin:0 auto;padding:40px 20px 64px}
-header{border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:24px}
-.brand{font-size:.85rem;color:var(--muted);letter-spacing:.08em}
-h1{font-size:1.6rem;line-height:1.4;margin:.2em 0}
-h2{font-size:1.1rem;margin:2em 0 .4em;color:var(--accent)}
-p,li{font-size:1rem}
-.meta{color:var(--muted);font-size:.9rem}
-a{color:var(--accent)}
-nav{display:flex;flex-wrap:wrap;gap:.2em 1.2em}
-nav a{white-space:nowrap}
-footer{margin-top:48px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:.85rem}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);
+font-family:system-ui,-apple-system,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif;
+line-height:1.85;-webkit-text-size-adjust:100%;font-feature-settings:"palt" 1}
+a{color:var(--accent);text-underline-offset:.2em}
+a:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:4px}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+.narrow{max-width:760px}
+
+/* 上部の帯 */
+.topbar{background:linear-gradient(135deg,var(--indigo),var(--indigo-2));color:#fff}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:700;letter-spacing:.02em}
+.brand .logo{width:32px;height:32px;border-radius:8px}
+.brand small{display:block;font-weight:500;font-size:.72rem;opacity:.75;letter-spacing:.08em;line-height:1.2}
+.brand span{line-height:1.25}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{color:#dfe7f5;text-decoration:none;font-size:.9rem;padding:6px 12px;border-radius:999px;white-space:nowrap}
+nav a:hover{background:rgba(255,255,255,.1);color:#fff}
+nav a[aria-current="page"]{background:rgba(246,220,140,.16);color:var(--gold-2)}
+
+/* トップの見出し */
+.hero{background:radial-gradient(1200px 400px at 80% -10%,rgba(246,220,140,.18),transparent 60%),linear-gradient(160deg,var(--indigo),var(--indigo-2));color:#fff;padding:56px 0 64px}
+.hero .wrap{display:grid;grid-template-columns:auto 1fr;gap:32px;align-items:center}
+.hero .logo{width:128px;height:128px;border-radius:30px;box-shadow:0 12px 40px rgba(0,0,0,.35)}
+.hero h1{margin:0;font-size:2.4rem;line-height:1.2;letter-spacing:.04em}
+.hero h1 small{display:block;font-size:.95rem;font-weight:500;letter-spacing:.18em;color:var(--gold-2);margin-top:6px}
+.hero p.lead{margin:16px 0 20px;font-size:1.15rem;color:#e6ecf7}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.chips li{font-size:.82rem;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:#fff}
+
+/* 本文 */
+main{padding:48px 0 24px}
+section{margin:0 0 48px}
+h2.sec{font-size:1.35rem;margin:0 0 20px;display:flex;align-items:center;gap:10px}
+h2.sec::before{content:"";width:6px;height:1.2em;border-radius:3px;background:linear-gradient(var(--gold-2),var(--gold))}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;box-shadow:var(--shadow)}
+.card h3{margin:10px 0 4px;font-size:1.02rem;line-height:1.5}
+.card p{margin:0;color:var(--muted);font-size:.93rem;line-height:1.75}
+.ic{width:40px;height:40px;padding:8px;border-radius:12px;background:var(--chip);stroke:var(--accent);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.note{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:12px;padding:16px 20px;color:var(--fg)}
+.note p{margin:0}
+a.link-card{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--fg);transition:transform .15s,border-color .15s}
+a.link-card:hover{transform:translateY(-2px);border-color:var(--gold)}
+a.link-card strong{display:block}
+a.link-card span.sub{display:block;color:var(--muted);font-size:.85rem}
+a.link-card .go{margin-left:auto;width:22px;height:22px;stroke:var(--muted);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* 規約のページ */
+.page-head{background:linear-gradient(160deg,var(--indigo),var(--indigo-2));color:#fff;padding:36px 0 40px}
+.page-head h1{margin:0;font-size:1.9rem;letter-spacing:.04em}
+.page-head .meta{margin:8px 0 0;color:#cfd9ec;font-size:.9rem}
+.toc{display:block;margin:0 0 32px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 24px}
+.toc h2{font-size:.95rem;margin:0 0 8px;color:var(--muted);letter-spacing:.08em}
+.toc ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:2px 20px}
+.toc a{color:var(--accent);text-decoration:none;display:block;padding:4px 0;border-radius:0;white-space:normal;font-size:.95rem}
+.toc a:hover{background:none;color:var(--accent)}
+.toc a:hover{text-decoration:underline}
+.legal{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px 32px 24px;box-shadow:var(--shadow)}
+.legal h2{font-size:1.12rem;margin:28px 0 8px;padding-top:4px;scroll-margin-top:16px;color:var(--accent)}
+.legal p,.legal li{font-size:1rem}
+.legal ul{padding-left:1.3em}
+.legal li{margin:.25em 0}
+.totop{display:inline-block;margin-top:24px;font-size:.9rem}
+
+footer{border-top:1px solid var(--line);margin-top:24px;padding:28px 0 40px;color:var(--muted);font-size:.85rem}
+footer .wrap{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+footer .logo{width:24px;height:24px;border-radius:6px}
+footer nav a{color:var(--muted);padding:2px 8px}
+footer nav a:hover{background:none;color:var(--accent)}
+footer nav a[aria-current="page"]{background:none;color:var(--fg);font-weight:600}
+footer .fine{flex-basis:100%;margin:0}
+
+@media (max-width:640px){
+.hero{padding:40px 0 44px}
+.hero .wrap{grid-template-columns:1fr;gap:20px;text-align:left}
+.hero .logo{width:88px;height:88px;border-radius:22px}
+.hero h1{font-size:1.9rem}
+.legal{padding:4px 18px 18px}
+.page-head h1{font-size:1.5rem}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}a.link-card{transition:none}}
+@media print{.topbar,footer nav,.toc,.totop{display:none}.page-head{background:none;color:#000;padding:0}.page-head .meta{color:#000}.legal{border:0;box-shadow:none;padding:0}body{background:#fff;color:#000}}
 </style>
 </head>
 <body>
-<main>
-<header><div class="brand">Fortage ／ 鍵守（KagiMori）</div><h1>鍵守（KagiMori）</h1><nav><a href="index.html">鍵守について</a><a href="terms.html">利用規約</a><a href="privacy.html">プライバシーポリシー</a></nav></header>
-<p>鍵守は、ID とパスワードを端末の中だけに暗号化して保存する、Android 用のパスワード管理アプリです。</p>
-<h2>特長</h2>
-<ul>
-<li>登録した内容は端末の中だけに保存し、提供者のサーバーには送りません</li>
-<li>AES-256-GCM による暗号化と、Android Keystore による鍵の保護</li>
-<li>マスターパスワードと生体認証によるロック、自動ロック</li>
-<li>ほかのアプリやブラウザーへの自動入力（入力のたびに本人確認。サイトや登録したアプリが一致するカードだけを候補に出します）</li>
-<li>パスワードの診断と、漏えい・漏えい懸念の確認（設定でオンにした場合だけ通信します）</li>
-</ul>
-<h2>対応する端末</h2>
-<p>Android 14 以降。それより古い Android の端末にはインストールできません。</p>
-<h2>規約とプライバシー</h2>
-<p><a href="terms.html">利用規約</a>・<a href="privacy.html">プライバシーポリシー</a></p>
-<h2>サポートについて</h2>
-<p>鍵守は個人が無償で提供するアプリで、サポートは行っていません。お問い合わせへの回答や不具合の修正はお約束できません（<a href="terms.html">利用規約</a> 第7条）。</p>
+<header class="topbar"><div class="wrap"><a class="brand" href="index.html"><svg class="logo" viewBox="0 0 108 108" aria-hidden="true"><defs><linearGradient id="lg-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2B4A80"/><stop offset="1" stop-color="#14213F"/></linearGradient><linearGradient id="lg-gold" x1="33" y1="29" x2="75" y2="82" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#F6DC8C"/><stop offset="1" stop-color="#C99A3B"/></linearGradient></defs><rect width="108" height="108" rx="26" fill="url(#lg-bg)"/><path fill="url(#lg-gold)" fill-rule="evenodd" d="M54,29 L75,35.5 L75,53 C75,67.5 66,76.5 54,82 C42,76.5 33,67.5 33,53 L33,35.5 Z M51.2,55.31 A6,6 0 1,1 56.8,55.31 L58.5,66 L49.5,66 Z"/><path fill="none" stroke="#FFF4CC" stroke-opacity=".55" d="M54,32.6 L72,38.2 L72,53 C72,65.6 64.4,73.6 54,78.6 C43.6,73.6 36,65.6 36,53 L36,38.2 Z"/></svg><span>鍵守<small>Fortage</small></span></a><nav aria-label="ページ"><a href="index.html" aria-current="page">鍵守について</a><a href="terms.html">利用規約</a><a href="privacy.html">プライバシーポリシー</a></nav></div></header>
+<div class="hero"><div class="wrap"><svg class="logo" viewBox="0 0 108 108" aria-hidden="true"><defs><linearGradient id="lg-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2B4A80"/><stop offset="1" stop-color="#14213F"/></linearGradient><linearGradient id="lg-gold" x1="33" y1="29" x2="75" y2="82" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#F6DC8C"/><stop offset="1" stop-color="#C99A3B"/></linearGradient></defs><rect width="108" height="108" rx="26" fill="url(#lg-bg)"/><path fill="url(#lg-gold)" fill-rule="evenodd" d="M54,29 L75,35.5 L75,53 C75,67.5 66,76.5 54,82 C42,76.5 33,67.5 33,53 L33,35.5 Z M51.2,55.31 A6,6 0 1,1 56.8,55.31 L58.5,66 L49.5,66 Z"/><path fill="none" stroke="#FFF4CC" stroke-opacity=".55" d="M54,32.6 L72,38.2 L72,53 C72,65.6 64.4,73.6 54,78.6 C43.6,73.6 36,65.6 36,53 L36,38.2 Z"/></svg><div>
+<h1>鍵守<small>KagiMori</small></h1>
+<p class="lead">ID とパスワードを、あなたの端末の中だけに。<br>暗号化して守る、Android 用のパスワード管理アプリです。</p>
+<ul class="chips"><li>Android 14 以降</li><li>無料</li><li>広告なし</li><li>端末の中だけに保存</li></ul>
+</div></div></div>
+<main><div class="wrap">
+<section><h2 class="sec">特長</h2><div class="grid"><div class="card"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M10.5 18.5h3"/></svg><h3>端末の中だけに保存</h3><p>登録した内容は端末の中だけに保存し、提供者のサーバーには送りません。</p></div><div class="card"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/><path d="M12 14.5v2.5"/></svg><h3>強い暗号化と鍵の保護</h3><p>AES-256-GCM で暗号化し、鍵は Android Keystore で守ります。</p></div><div class="card"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="7.5"/><path d="M12 9v4l2.5 2"/><path d="M10 2.5h4"/></svg><h3>ロックと自動ロック</h3><p>マスターパスワードと生体認証でロックを解除します。画面が消えたときは、すぐに自動でロックします。</p></div><div class="card"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 12h5"/><path d="M15 9.5v5"/></svg><h3>自動入力</h3><p>ほかのアプリやブラウザーに入力できます。入力のたびに本人確認を行い、サイトや登録したアプリが一致するカードだけを候補に出します。</p></div><div class="card"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8 19 5.5v6c0 4.6-3 8-7 9.7-4-1.7-7-5.1-7-9.7v-6z"/><path d="m8.8 12 2.2 2.2 4.2-4.4"/></svg><h3>パスワードの診断</h3><p>弱いパスワードや使い回しを、端末の中だけで見つけます。</p></div><div class="card"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg><h3>漏えい・漏えい懸念の確認</h3><p>設定でオンにした場合だけ通信し、漏えいの可能性があるパスワードやサービスをお知らせします。</p></div></div></section>
+<section><h2 class="sec">対応する端末</h2><div class="note"><p>Android 14 以降。それより古い Android の端末にはインストールできません。</p></div></section>
+<section><h2 class="sec">規約とプライバシー</h2><div class="grid">
+<a class="card link-card" href="terms.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2.5h8l4 4v15H6z"/><path d="M14 2.5v4h4"/><path d="M9 12h6M9 15.5h6"/></svg><span><strong>利用規約</strong><span class="sub">ご利用の条件と、提供者の責任について</span></span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="card link-card" href="privacy.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg><span><strong>プライバシーポリシー</strong><span class="sub">情報の扱いと、通信する場合の内容について</span></span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+</div></section>
+<section><h2 class="sec">サポートについて</h2><div class="note"><p>鍵守は個人が無償で提供するアプリで、サポートは行っていません。お問い合わせへの回答や不具合の修正はお約束できません（<a href="terms.html#s7">利用規約</a> 第7条）。</p></div></section>
 
-<footer>© Fortage　このページは外部のスクリプトや解析タグを使っていません。</footer>
-</main>
+</div></main>
+<footer><div class="wrap"><svg class="logo" viewBox="0 0 108 108" aria-hidden="true"><defs><linearGradient id="lg-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2B4A80"/><stop offset="1" stop-color="#14213F"/></linearGradient><linearGradient id="lg-gold" x1="33" y1="29" x2="75" y2="82" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#F6DC8C"/><stop offset="1" stop-color="#C99A3B"/></linearGradient></defs><rect width="108" height="108" rx="26" fill="url(#lg-bg)"/><path fill="url(#lg-gold)" fill-rule="evenodd" d="M54,29 L75,35.5 L75,53 C75,67.5 66,76.5 54,82 C42,76.5 33,67.5 33,53 L33,35.5 Z M51.2,55.31 A6,6 0 1,1 56.8,55.31 L58.5,66 L49.5,66 Z"/><path fill="none" stroke="#FFF4CC" stroke-opacity=".55" d="M54,32.6 L72,38.2 L72,53 C72,65.6 64.4,73.6 54,78.6 C43.6,73.6 36,65.6 36,53 L36,38.2 Z"/></svg><span>© Fortage</span><nav aria-label="ページ"><a href="index.html" aria-current="page">鍵守について</a><a href="terms.html">利用規約</a><a href="privacy.html">プライバシーポリシー</a></nav><p class="fine">このページは外部のスクリプト・フォント・解析タグを使っていません。閲覧した方の情報は集めていません。</p></div></footer>
 </body>
 </html>
