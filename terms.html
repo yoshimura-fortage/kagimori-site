@@ -97,6 +97,15 @@ footer nav a:hover{background:none;color:var(--accent)}
 footer nav a[aria-current="page"]{background:none;color:var(--fg);font-weight:600}
 footer .fine{flex-basis:100%;margin:0}
 
+/* 画面の画像（横にスクロール） */
+.shots{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px;margin:0;list-style:none}
+.shots li{flex:none;width:240px;scroll-snap-align:start;margin:0}
+.shots img{display:block;width:100%;height:auto;border-radius:18px;border:1px solid var(--line);box-shadow:var(--shadow);background:#fff}
+.shots figure{margin:0}
+.shots figcaption{margin:10px 2px 0;font-size:.9rem;line-height:1.6;color:var(--muted)}
+.shots figcaption strong{display:block;color:var(--fg);font-size:.95rem}
+p.fine-note{margin:6px 0 0;color:var(--muted);font-size:.85rem}
+
 @media (max-width:640px){
 .hero{padding:40px 0 44px}
 .hero .wrap{grid-template-columns:1fr;gap:20px;text-align:left}
