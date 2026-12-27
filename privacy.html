@@ -55,9 +55,11 @@ section{margin:0 0 48px}
 h2.sec{font-size:1.35rem;margin:0 0 20px;display:flex;align-items:center;gap:10px}
 h2.sec::before{content:"";width:6px;height:1.2em;border-radius:3px;background:linear-gradient(var(--gold-2),var(--gold))}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
-.grid.features{grid-template-columns:repeat(2,1fr)}
-@media (min-width:900px){.grid.features{grid-template-columns:repeat(4,1fr)}}
-@media (max-width:560px){.grid.features{grid-template-columns:1fr}}
+.grid.features{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.feature-group{margin:0 0 28px}
+.feature-group h3.group{display:flex;align-items:center;gap:12px;margin:0 0 12px;font-size:1rem;font-weight:600;color:var(--muted)}
+.feature-group h3.group span{display:inline-block;padding:2px 14px;border-radius:999px;background:linear-gradient(135deg,var(--indigo),var(--indigo-2));color:var(--gold-2);font-size:.95rem;letter-spacing:.12em}
+.card h4{margin:10px 0 4px;font-size:1.02rem;line-height:1.5}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;box-shadow:var(--shadow)}
 .card h3{margin:10px 0 4px;font-size:1.02rem;line-height:1.5}
 .card p{margin:0;color:var(--muted);font-size:.93rem;line-height:1.75}
@@ -116,7 +118,7 @@ footer .fine{flex-basis:100%;margin:0}
 <h2 id="s1">1. 集める情報</h2>
 <p>提供者は、お客様の個人情報や登録データを集めません。本アプリには、広告や利用状況の分析（アクセス解析）の仕組みは含まれていません。登録データを外部へ送ることもありません（インターネットを使う機能は「3. インターネットに送る情報」、ほかのアプリへの入力は「5. 自動入力」のとおりです）。そのため、提供者は、お客様に関する開示・訂正・削除などの対象となる情報を持っていません。</p>
 <h2 id="s2">2. 端末の中に保存する情報</h2>
-<p>登録データは、お使いの端末の中だけに、暗号化して保存します。設定や、漏えいの確認で取得した公開情報（漏えいの報告の一覧、ニュースの記事）も、端末の中に保存します。自動入力で登録がある画面かを確かめるため、登録したサイトのドメインとアプリ名を変換した値の一覧を、端末の鍵で暗号化して保存します（ID・パスワードは含みません）。</p>
+<p>登録データは、お使いの端末の中だけに、暗号化して保存します。設定や、漏えいの確認で取得した公開情報（漏えいの報告の一覧、ニュースの記事）も、端末の中に保存します。自動入力で登録がある画面かを確かめるため、登録したサイトのドメインとアプリ名を変換した値の一覧を、端末の鍵で暗号化して保存します（ID・パスワードは含みません）。端末の通知でお知らせする機能をオンにした場合は、ロック中でも時期を判定できるよう、パスワードの再設定の期限の日時と、クレジットカードの有効期限の年月だけを、暗号化せずに端末の中に保存します（サービス名・ID・カード番号などは含みません）。通知には件数だけを表示します。</p>
 <h2 id="s3">3. インターネットに送る情報</h2>
 <p>「漏えい・漏えい懸念の確認」をオンにした場合だけ、次の通信を行います（最初はオフです）。</p>
 <ul><li>Pwned Passwords（api.pwnedpasswords.com）：パスワードを変換した値（SHA-1）の先頭5文字だけを送ります。パスワードそのものは送りません。</li><li>Have I Been Pwned（haveibeenpwned.com）、お客様が追加したニュース配信のサイト：公開されている情報を受け取るだけで、登録データは送りません。</li></ul>
